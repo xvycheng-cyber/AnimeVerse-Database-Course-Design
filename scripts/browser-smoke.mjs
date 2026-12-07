@@ -651,9 +651,10 @@ try {
     const reviewedIds = new Set(
       (mine.data.records || []).map((review) => Number(review.animeId))
     )
-    const animeId = Array.from({ length: 30 }, (_, index) => index + 1).find(
-      (candidate) => !reviewedIds.has(candidate)
-    )
+    const animeList = await apiRequest('GET', '/anime?page=1&size=100')
+    const animeId = (animeList.data.records || [])
+      .map((anime) => Number(anime.id))
+      .find((candidate) => !reviewedIds.has(candidate))
     if (!animeId) throw new Error('No unreviewed anime available for review lifecycle test')
     const content = `UI审核临时${uniqueSuffix}`
     const created = await apiRequest(
@@ -898,9 +899,10 @@ try {
     const adminFavoriteIds = new Set(
       (favorites.data || []).map((favorite) => Number(favorite.animeId))
     )
-    const animeId = Array.from({ length: 30 }, (_, index) => index + 1).find(
-      (candidate) => !adminFavoriteIds.has(candidate)
-    )
+    const animeList = await apiRequest('GET', '/anime?page=1&size=100')
+    const animeId = (animeList.data.records || [])
+      .map((anime) => Number(anime.id))
+      .find((candidate) => !adminFavoriteIds.has(candidate))
     if (!animeId) throw new Error('No unfavorited anime available for trigger lab')
 
     await clickElementByText('.el-tabs__item', '触发器')

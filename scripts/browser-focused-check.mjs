@@ -675,9 +675,10 @@ async function runAdminChecks() {
     const reviewedIds = new Set(
       (mine.data.records || []).map((review) => Number(review.animeId))
     )
-    const animeId = Array.from({ length: 30 }, (_, index) => index + 1).find(
-      (candidate) => !reviewedIds.has(candidate)
-    )
+    const animeList = await apiRequest('GET', '/anime?page=1&size=100')
+    const animeId = (animeList.data.records || [])
+      .map((anime) => Number(anime.id))
+      .find((candidate) => !reviewedIds.has(candidate))
     if (!animeId) throw new Error('No unreviewed anime available for review controls')
     const content = `第三方评论复核${Date.now().toString(36)}`
     const created = await apiRequest(
@@ -761,9 +762,10 @@ async function runLabChecks() {
 
     const favorites = await apiRequest('GET', '/user/favorites', adminToken)
     const favoriteIds = new Set((favorites.data || []).map((item) => Number(item.animeId)))
-    const animeId = Array.from({ length: 30 }, (_, index) => index + 1).find(
-      (candidate) => !favoriteIds.has(candidate)
-    )
+    const animeList = await apiRequest('GET', '/anime?page=1&size=100')
+    const animeId = (animeList.data.records || [])
+      .map((anime) => Number(anime.id))
+      .find((candidate) => !favoriteIds.has(candidate))
     if (!animeId) throw new Error('No unfavorited anime available')
 
     await clickElementByText('.el-tabs__item', '触发器')

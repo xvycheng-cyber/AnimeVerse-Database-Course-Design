@@ -23,7 +23,6 @@ try {
 }
 
 const diagrams = [
-    '01-global-er',
     '02-production-er',
     '03-user-interaction-er'
 ];

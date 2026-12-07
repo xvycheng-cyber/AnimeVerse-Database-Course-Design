@@ -69,13 +69,13 @@ WHERE constraint_schema = 'anime_platform'
 SELECT 'studio_count' AS check_name, COUNT(*) AS actual_value,
        IF(COUNT(*) >= 8, 'PASS', 'FAIL') AS result FROM anime_studio;
 SELECT 'anime_count' AS check_name, COUNT(*) AS actual_value,
-       IF(COUNT(*) >= 30, 'PASS', 'FAIL') AS result FROM anime;
+       IF(COUNT(*) >= 29, 'PASS', 'FAIL') AS result FROM anime;
 SELECT 'genre_count' AS check_name, COUNT(*) AS actual_value,
        IF(COUNT(*) >= 10, 'PASS', 'FAIL') AS result FROM anime_genre;
 SELECT 'episode_count' AS check_name, COUNT(*) AS actual_value,
-       IF(COUNT(*) >= 60, 'PASS', 'FAIL') AS result FROM anime_episode;
+       IF(COUNT(*) >= 58, 'PASS', 'FAIL') AS result FROM anime_episode;
 SELECT 'staff_count' AS check_name, COUNT(*) AS actual_value,
-       IF(COUNT(*) >= 20, 'PASS', 'FAIL') AS result FROM anime_staff;
+       IF(COUNT(*) >= 18, 'PASS', 'FAIL') AS result FROM anime_staff;
 SELECT 'platform_count' AS check_name, COUNT(*) AS actual_value,
        IF(COUNT(*) >= 6, 'PASS', 'FAIL') AS result FROM streaming_platform;
 SELECT 'user_count' AS check_name, COUNT(*) AS actual_value,

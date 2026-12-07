@@ -77,10 +77,10 @@
 | 数据 | 实测行数 |
 |---|---:|
 | 厂商 | 8 |
-| 动漫 | 30 |
+| 动漫 | 29 |
 | 类型 | 10 |
-| 剧集 | 60 |
-| 制作人员 | 20 |
+| 剧集 | 58 |
+| 制作人员 | 18 |
 | 播放平台 | 6 |
 | 用户 | 10 |
 | 用户资料 | 10 |
@@ -94,12 +94,12 @@
 favorite_sum=30
 review_sum=20
 view_sum=30
-episode_sum=60
+episode_sum=58
 ```
 
 收藏、评论、评分、观看和集数计数器的不一致行数均为 0；负数计数器行数为 0。
 
-最终测试清理检查：临时动漫 0、临时 CRUD 用户 0、事务演示日志 0。核心种子仍为动漫 30、剧集 60、收藏 30、观看 30、评论 20、用户资料 10。
+最终测试清理检查：临时动漫 0、临时 CRUD 用户 0、事务演示日志 0。核心种子仍为动漫 29、剧集 58、收藏 30、观看 30、评论 20、用户资料 10。
 
 ## 4. 实际执行步骤
 
@@ -120,7 +120,7 @@ $env:MYSQL_ADMIN_PASSWORD='<local admin password>'
 - 授权：`SELECT, INSERT, UPDATE, DELETE, EXECUTE, SHOW VIEW ON anime_platform.*`。
 - 管理员连接显示仅有 `GRANT USAGE ON *.*` 和上述目标库权限。
 - 依次加载 schema、种子、函数、视图、游标过程、过程、触发器和计数回算。
-- 首次种子验证输出：`8 30 60 20 6 10 30 30 20`。
+- 首次种子验证输出：`8 29 58 18 6 10 30 30 20`。
 
 ### 4.2 重复初始化
 
@@ -130,7 +130,7 @@ $env:MYSQL_ADMIN_PASSWORD='<local admin password>'
 - 应用账户已存在，仅刷新密码，未撤销其他库权限。
 - 预检列出已有 17 张预期表；没有发现项目外表，因此允许继续幂等加载。
 - 所有对象重建成功。
-- 种子计数仍为 `8 30 60 20 6 10 30 30 20`。
+- 种子计数仍为 `8 29 58 18 6 10 30 30 20`。
 
 ### 4.3 完整测试
 
@@ -216,8 +216,8 @@ trigger_count_9  0  FAIL
 - `database/**/*.sql` 与数据库 PowerShell 脚本中没有 `DROP DATABASE` / `DROP SCHEMA`。
 - SQL 文件中未检出生产式 `123456` 密码赋值。
 - 应用账户没有使用全局管理员权限。
-- 三张 Mermaid 源文件已由 Playwright + Mermaid 11 实际渲染为 SVG/PNG，并完成视觉检查。
-- 四个视图均执行了实际行数断言：详情 30、厂商 8、热度 30、用户活动 10；对 `v_anime_popularity` 的实际 UPDATE 返回 MySQL 1288，未仅依据 `information_schema` 元数据推断可更新性。
+- 全局放射式 Chen 数据库 E-R 图已由固定极坐标模型和 Playwright 实际渲染为 SVG/PNG，属性布局通过碰撞检查；两张 Mermaid 局部图已由 Playwright + Mermaid 11 实际渲染为 SVG/PNG，三张图均完成视觉检查。
+- 四个视图均执行了实际行数断言：详情 29、厂商 8、热度 29、用户活动 10；对 `v_anime_popularity` 的实际 UPDATE 返回 MySQL 1288，未仅依据 `information_schema` 元数据推断可更新性。
 - 事务断言同时验证 commit 日志可见、rollback 日志不可见、exception 日志不可见。
 - 管理员连接实测触发器为 12 个，其中收藏、观看和剧集各包含 INSERT、UPDATE、DELETE 三种事件。
 - `uk_anime_title_release_key` 已阻止同标题且发行日期为 NULL 的重复插入。

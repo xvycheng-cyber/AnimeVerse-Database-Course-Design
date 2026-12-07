@@ -9,7 +9,7 @@
 | 层级 | 内容 | 脚本 |
 |---|---|---|
 | DDL 结构 | 17 表、InnoDB/utf8mb4、PK/FK/UK/CHECK/索引 | `tests/01_integrity_checks.sql` |
-| 种子规模 | 30 动漫、60 集、20 人员等 | 同上 |
+| 种子规模 | 29 动漫、58 集、18 人员等 | 同上 |
 | 计数字段 | 收藏、评论、评分、观看、集数与来源一致 | 同上 |
 | 触发器 | 插入/删除/修改/隐藏/恢复 | `tests/02_trigger_tests.sql` |
 | 函数 | 3 个函数正常返回 | `tests/03_object_tests.sql` |

@@ -36,13 +36,15 @@
 | 用户—动漫 | 1:N（每对用户/动漫唯一评论） | `anime_review` |
 | 用户—日志 | 1:N，可保留 | `operation_log.operator_user_id` 删除时置空 |
 
-三张 Mermaid 图位于：
+三张数据库 E-R 关系图位于：
 
-- `docs/diagrams/01-global-er.mmd`
+- `docs/diagrams/01-global-er.er.json`（模型源数据）及对应的 `01-global-er.svg`、`01-global-er.png`
 - `docs/diagrams/02-production-er.mmd`
 - `docs/diagrams/03-user-interaction-er.mmd`
 
-对应 SVG/PNG 由 `scripts/render-diagrams.mjs` 生成。
+全局数据库 E-R 图采用以动漫为中心的放射式 Chen 记法，由 `scripts/render-chen-er.mjs` 生成；两张局部 E-R 图采用 Crow's Foot 记法，对应 SVG/PNG 由 `scripts/render-diagrams.mjs` 生成。
+
+图中的实体框对应 MySQL 基表，关系线只依据数据库实际外键绘制；它们不是前端页面、后端服务或系统模块结构图。`operation_log.target_id` 是多态审计字段，数据库没有为其建立外键，因此图中同样不绘制指向具体业务表的参照边。
 
 ## 3. 属性设计原则
 

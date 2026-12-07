@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-16T10:00:58.858Z",
+  "generatedAt": "2026-12-07T10:46:11.276Z",
   "focus": "admin",
   "baseUrl": "http://127.0.0.1:5173",
   "results": [
@@ -11,7 +11,7 @@
     {
       "name": "Genre CRUD works through browser controls",
       "status": "PASS",
-      "evidence": "id=56; create/search/update/delete"
+      "evidence": "id=60; create/search/update/delete"
     },
     {
       "name": "User role dialog restores persisted USER role",
@@ -21,7 +21,7 @@
     {
       "name": "Review visibility and delete controls work through browser",
       "status": "PASS",
-      "evidence": "id=95; visible/hidden/visible/delete"
+      "evidence": "id=105; visible/hidden/visible/delete"
     }
   ],
   "issues": [],

@@ -18,14 +18,14 @@
 
 ### 评分理由
 
-需求分析、实体选择、属性和关系总体合理。用户资料是严格 1:0..1，厂商—动漫是 1:N，类型、人员、平台和角色使用 M:N 关联表，互动数据通过复合唯一键防重。三张 E-R 图采用 Crow's Foot，实体和关系与实库大体一致。
+需求分析、实体选择、属性和关系总体合理。用户资料是严格 1:0..1，厂商—动漫是 1:N，类型、人员、平台和角色使用 M:N 关联表，互动数据通过复合唯一键防重。全局数据库 E-R 图采用以动漫为中心的放射式 Chen 记法，两张局部图采用 Crow's Foot，实体和关系与实库大体一致。
 
 ### 实际证据
 
 - 17 张基表、20 个外键。
 - `sys_user_profile.user_id` 同时为主键和外键。
 - `sys_user_role`, `anime_genre_relation`, `anime_staff_relation`, `anime_platform_relation` 均存在。
-- `docs/diagrams/01-global-er.mmd`、`02-production-er.mmd`、`03-user-interaction-er.mmd` 为 Crow's Foot。
+- `docs/diagrams/01-global-er.er.json` 及其 SVG/PNG 为放射式 Chen 记法；`02-production-er.mmd`、`03-user-interaction-er.mmd` 为 Crow's Foot。
 - 动漫 NULL 日期同名插入实际返回 1062。
 
 ### 已完成项目

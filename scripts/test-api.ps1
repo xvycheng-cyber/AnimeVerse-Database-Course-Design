@@ -122,6 +122,27 @@ function Assert-Condition {
     }
 }
 
+function Get-AnimeIds {
+    $result = Invoke-MySqlText `
+        -MySqlExe $MySqlExe `
+        -UserName $env:DB_USER `
+        -Password $env:DB_PASSWORD `
+        -DbHost $dbHost `
+        -Port $dbPort `
+        -Database $databaseName `
+        -Sql 'SELECT GROUP_CONCAT(id ORDER BY id SEPARATOR ",") FROM anime;'
+    Assert-MySqlSuccess -Result $result -Context 'load anime IDs'
+    $ids = @(
+        $result.Output.Trim() -split ',' |
+            Where-Object { $_ -match '^\d+$' } |
+            ForEach-Object { [long]$_ }
+    )
+    if ($ids.Count -eq 0) {
+        throw '动漫表为空，无法运行 API 测试'
+    }
+    return $ids
+}
+
 try {
     $adminToken = ''
     $userToken = ''
@@ -131,6 +152,8 @@ try {
     $createdRoleId = $null
     $disabledUserId = $null
     $createdUserId = $null
+    $script:animeIds = @(Get-AnimeIds)
+    $script:expectedAnimeCount = $script:animeIds.Count
 
     Assert-Api '管理员登录与 ADMIN 角色' {
         $body = @{ username = 'admin'; password = 'Admin123!' }
@@ -203,7 +226,7 @@ try {
 
     Assert-Api '公开列表、详情、排行榜与 OpenAPI' {
         $list = Invoke-Api -Method GET -Path '/anime?page=1&size=5'
-        Assert-Condition ($list.data.total -eq 30) "预期 30 部动漫，实际 $($list.data.total)"
+        Assert-Condition ($list.data.total -eq $script:expectedAnimeCount) "预期 $script:expectedAnimeCount 部动漫，实际 $($list.data.total)"
         Assert-Condition ($list.data.records.Count -eq 5) '分页数量不正确'
         $detail = Invoke-Api -Method GET -Path '/anime/8'
         Assert-Condition ($detail.data.title -eq '葬送的芙莉莲') '动漫详情不一致'
@@ -217,7 +240,7 @@ try {
             -UseBasicParsing `
             -TimeoutSec 20
         Assert-Condition ($docs.Content -match 'openapi') 'OpenAPI 文档不可用'
-        "anime=30; ranking=5; detail=$($detail.data.title); openapi=$($docs.Content.Length) bytes"
+        "anime=$script:expectedAnimeCount; ranking=5; detail=$($detail.data.title); openapi=$($docs.Content.Length) bytes"
     }
 
     Assert-Api '无令牌访问管理接口返回 401' {
@@ -253,7 +276,7 @@ try {
     Assert-Api 'SQL 注入式关键词不扩大结果集' {
         $needle = [uri]::EscapeDataString("' OR 1=1 --")
         $response = Invoke-Api -Method GET -Path "/anime?page=1&size=10&keyword=$needle"
-        Assert-Condition ($response.data.total -lt 30) "疑似注入导致返回全部数据: $($response.data.total)"
+        Assert-Condition ($response.data.total -lt $script:expectedAnimeCount) "疑似注入导致返回全部数据: $($response.data.total)"
         "matched=$($response.data.total)"
     }
 
@@ -269,7 +292,7 @@ try {
         $evidence = @()
         foreach ($sortName in $sortContracts.Keys) {
             $response = Invoke-Api -Method GET -Path "/anime?page=1&size=100&sort=$sortName"
-            Assert-Condition ($response.data.total -eq 30) "$sortName 返回总数错误"
+            Assert-Condition ($response.data.total -eq $script:expectedAnimeCount) "$sortName 返回总数错误"
             $apiOrder = @($response.data.records | ForEach-Object { [long]$_.id }) -join ','
             $expectedResult = Invoke-MySqlText `
                 -MySqlExe $MySqlExe `
@@ -290,7 +313,7 @@ try {
     Assert-Api '用户收藏新增与取消及触发器计数' {
         $favorites = Invoke-Api -Method GET -Path '/user/favorites' -Token $userToken
         $existing = @($favorites.data | ForEach-Object { [long]$_.animeId })
-        $animeId = 1..30 | Where-Object { $_ -notin $existing } | Select-Object -First 1
+        $animeId = $script:animeIds | Where-Object { $_ -notin $existing } | Select-Object -First 1
         Assert-Condition ($null -ne $animeId) '找不到可测试动漫'
         $before = (Invoke-Api -Method GET -Path "/anime/$animeId").data.favoriteCount
         Invoke-Api -Method POST -Path "/user/favorites/$animeId" -Token $userToken | Out-Null
@@ -334,7 +357,7 @@ try {
     Assert-Api '用户评论新增、修改与删除' {
         $mine = Invoke-Api -Method GET -Path '/user/reviews?page=1&size=100' -Token $userToken
         $reviewedAnimeIds = @($mine.data.records | ForEach-Object { [long]$_.animeId })
-        $animeId = 1..30 | Where-Object { $_ -notin $reviewedAnimeIds } | Select-Object -First 1
+        $animeId = $script:animeIds | Where-Object { $_ -notin $reviewedAnimeIds } | Select-Object -First 1
         Assert-Condition ($null -ne $animeId) '找不到可评论动漫'
         $created = Invoke-Api `
             -Method POST `
@@ -355,7 +378,7 @@ try {
 
     Assert-Api '管理员统计、日志与类型 CRUD' {
         $overview = Invoke-Api -Method GET -Path '/admin/statistics/overview' -Token $adminToken
-        Assert-Condition ($overview.data.animeCount -eq 30) "统计动漫数错误: $($overview.data.animeCount)"
+        Assert-Condition ($overview.data.animeCount -eq $script:expectedAnimeCount) "统计动漫数错误: $($overview.data.animeCount)"
         $trend = Invoke-Api -Method GET -Path '/admin/statistics/trend?days=30' -Token $adminToken
         Assert-Condition ($trend.data.Count -eq 30) "趋势数据应返回 30 天，实际 $($trend.data.Count)"
         Assert-Condition ($null -ne $trend.data[0].userCount) '趋势数据缺少用户字段'
@@ -457,7 +480,7 @@ try {
     Assert-Api '触发器收藏实验室与恢复' {
         $favorites = Invoke-Api -Method GET -Path '/user/favorites' -Token $adminToken
         $existing = @($favorites.data | ForEach-Object { [long]$_.animeId })
-        $animeId = 1..30 | Where-Object { $_ -notin $existing } | Select-Object -First 1
+        $animeId = $script:animeIds | Where-Object { $_ -notin $existing } | Select-Object -First 1
         Assert-Condition ($null -ne $animeId) '管理员找不到可测试动漫'
         $enabled = Invoke-Api `
             -Method POST `

@@ -2,7 +2,7 @@ USE anime_platform;
 
 SELECT 'view_anime_detail_rows' AS check_name,
        COUNT(*) AS actual_value,
-       IF(COUNT(*) >= 30, 'PASS', 'FAIL') AS result
+       IF(COUNT(*) >= 29, 'PASS', 'FAIL') AS result
 FROM v_anime_detail;
 
 SELECT 'view_studio_statistics_rows' AS check_name,
@@ -12,7 +12,7 @@ FROM v_studio_statistics;
 
 SELECT 'view_anime_popularity_rows' AS check_name,
        COUNT(*) AS actual_value,
-       IF(COUNT(*) >= 30, 'PASS', 'FAIL') AS result
+       IF(COUNT(*) >= 29, 'PASS', 'FAIL') AS result
 FROM v_anime_popularity;
 
 SELECT 'view_user_activity_rows' AS check_name,

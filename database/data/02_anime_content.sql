@@ -27,7 +27,6 @@ VALUES
     (15, 'Fate/stay night [Unlimited Blade Works]', 'Fate/stay night [Unlimited Blade Works]', 'Fate/stay night: Unlimited Blade Works', 4, '围绕圣杯战争与士郎理想展开的故事。', NULL, '2014-10-05', '2015-06-28', 'COMPLETED', 0, 0.00, 0, 0, 0, 0, @seed_now, @seed_now),
     (16, '情热传说 the X', 'テイルズ オブ ゼスティリア ザ クロス', 'Tales of Zestiria the X', 4, '以游戏《情热传说》世界观为基础的奇幻冒险。', NULL, '2016-07-03', '2017-04-29', 'COMPLETED', 0, 0.00, 0, 0, 0, 0, @seed_now, @seed_now),
     (17, '钢之炼金术师 FULLMETAL ALCHEMIST', '鋼の錬金術師 FULLMETAL ALCHEMIST', 'Fullmetal Alchemist: Brotherhood', 5, '爱德华与阿尔冯斯兄弟寻找贤者之石并恢复身体。', NULL, '2009-04-05', '2010-07-04', 'COMPLETED', 0, 0.00, 0, 0, 0, 0, @seed_now, @seed_now),
-    (18, '我的英雄学院', '僕のヒーローアカデミア', 'My Hero Academia', 5, '无个性少年绿谷出久进入英雄学校学习。', NULL, '2016-04-03', '2016-06-26', 'COMPLETED', 0, 0.00, 0, 0, 0, 0, @seed_now, @seed_now),
     (19, '灵能百分百', 'モブサイコ100', 'Mob Psycho 100', 5, '拥有强大超能力却渴望普通生活的少年影山茂夫。', NULL, '2016-07-12', '2016-09-27', 'COMPLETED', 0, 0.00, 0, 0, 0, 0, @seed_now, @seed_now),
     (20, '樱兰高校男公关部', '桜蘭高校ホスト部', 'Ouran High School Host Club', 5, '女学生误入男公关部后的校园喜剧。', NULL, '2006-04-05', '2006-09-27', 'COMPLETED', 0, 0.00, 0, 0, 0, 0, @seed_now, @seed_now),
     (21, '刀剑神域', 'ソードアート・オンライン', 'Sword Art Online', 6, '玩家被困在虚拟现实游戏中的冒险故事。', NULL, '2012-07-08', '2012-12-23', 'COMPLETED', 0, 0.00, 0, 0, 0, 0, @seed_now, @seed_now),
@@ -59,7 +58,6 @@ INSERT IGNORE INTO anime_genre_relation (anime_id, genre_id, created_at) VALUES
     (15, 1, @seed_now), (15, 5, @seed_now), (15, 7, @seed_now),
     (16, 1, @seed_now), (16, 2, @seed_now), (16, 5, @seed_now),
     (17, 1, @seed_now), (17, 2, @seed_now), (17, 4, @seed_now),
-    (18, 1, @seed_now), (18, 2, @seed_now),
     (19, 1, @seed_now), (19, 3, @seed_now), (19, 10, @seed_now),
     (20, 3, @seed_now), (20, 7, @seed_now),
     (21, 1, @seed_now), (21, 2, @seed_now), (21, 5, @seed_now), (21, 7, @seed_now),
@@ -110,8 +108,6 @@ VALUES
     (32, 16, 2, 'Episode 2', NULL, NULL, '2016-07-10', @seed_now, @seed_now),
     (33, 17, 1, 'Episode 1', NULL, NULL, '2009-04-05', @seed_now, @seed_now),
     (34, 17, 2, 'Episode 2', NULL, NULL, '2009-04-12', @seed_now, @seed_now),
-    (35, 18, 1, 'Episode 1', NULL, NULL, '2016-04-03', @seed_now, @seed_now),
-    (36, 18, 2, 'Episode 2', NULL, NULL, '2016-04-10', @seed_now, @seed_now),
     (37, 19, 1, 'Episode 1', NULL, NULL, '2016-07-12', @seed_now, @seed_now),
     (38, 19, 2, 'Episode 2', NULL, NULL, '2016-07-19', @seed_now, @seed_now),
     (39, 20, 1, 'Episode 1', NULL, NULL, '2006-04-05', @seed_now, @seed_now),
@@ -151,9 +147,7 @@ VALUES
     (9, 'Yasuhiro Irie', '入江泰浩', NULL, '日本', NULL, '动画导演，执导《钢之炼金术师 FULLMETAL ALCHEMIST》。', @seed_now, @seed_now),
     (10, 'Akira Senju', '千住明', NULL, '日本', NULL, '作曲家，负责《钢之炼金术师 FULLMETAL ALCHEMIST》音乐。', @seed_now, @seed_now),
     (11, 'Hiromu Arakawa', '荒川弘', NULL, '日本', NULL, '漫画家，《钢之炼金术师》原作者。', @seed_now, @seed_now),
-    (12, 'Kenji Nagasaki', '長崎健司', NULL, '日本', NULL, '动画导演，执导《我的英雄学院》电视动画。', @seed_now, @seed_now),
-    (13, 'Yuki Hayashi', '林ゆうき', NULL, '日本', NULL, '作曲家，负责《我的英雄学院》《排球少年！！》等作品音乐。', @seed_now, @seed_now),
-    (14, 'Kohei Horikoshi', '堀越耕平', NULL, '日本', NULL, '漫画家，《我的英雄学院》原作者。', @seed_now, @seed_now),
+    (13, 'Yuki Hayashi', '林ゆうき', NULL, '日本', NULL, '作曲家，负责《排球少年！！》等作品音乐。', @seed_now, @seed_now),
     (15, 'Tomohiko Ito', '伊藤智彦', NULL, '日本', NULL, '动画导演，执导《刀剑神域》《只有我不在的街道》等作品。', @seed_now, @seed_now),
     (16, 'Reki Kawahara', '川原礫', NULL, '日本', NULL, '小说家，《刀剑神域》原作者。', @seed_now, @seed_now),
     (17, 'Kazuhiro Furuhashi', '古橋一浩', NULL, '日本', NULL, '动画导演，执导《间谍过家家》第一季。', @seed_now, @seed_now),
@@ -166,7 +160,6 @@ INSERT IGNORE INTO anime_staff_relation (anime_id, staff_id, role_type, created_
     (9, 4, 'DIRECTOR', @seed_now), (9, 5, 'ORIGINAL_CREATOR', @seed_now),
     (13, 6, 'DIRECTOR', @seed_now), (13, 7, 'MUSIC', @seed_now), (13, 8, 'ORIGINAL_CREATOR', @seed_now),
     (17, 9, 'DIRECTOR', @seed_now), (17, 10, 'MUSIC', @seed_now), (17, 11, 'ORIGINAL_CREATOR', @seed_now),
-    (18, 12, 'DIRECTOR', @seed_now), (18, 13, 'MUSIC', @seed_now), (18, 14, 'ORIGINAL_CREATOR', @seed_now),
     (21, 15, 'DIRECTOR', @seed_now), (21, 7, 'MUSIC', @seed_now), (21, 16, 'ORIGINAL_CREATOR', @seed_now),
     (24, 15, 'DIRECTOR', @seed_now), (24, 7, 'MUSIC', @seed_now),
     (26, 17, 'DIRECTOR', @seed_now), (26, 18, 'ORIGINAL_CREATOR', @seed_now),
@@ -195,14 +188,12 @@ VALUES
     (12, 1, 'https://www.crunchyroll.com/', NULL, NULL, @seed_now),
     (13, 1, 'https://www.crunchyroll.com/', NULL, NULL, @seed_now),
     (17, 1, 'https://www.crunchyroll.com/', NULL, NULL, @seed_now),
-    (18, 1, 'https://www.crunchyroll.com/', NULL, NULL, @seed_now),
     (19, 1, 'https://www.crunchyroll.com/', NULL, NULL, @seed_now),
     (26, 1, 'https://www.crunchyroll.com/', NULL, NULL, @seed_now),
     (27, 1, 'https://www.crunchyroll.com/', NULL, NULL, @seed_now),
     (29, 1, 'https://www.crunchyroll.com/', NULL, NULL, @seed_now),
     (30, 1, 'https://www.crunchyroll.com/', NULL, NULL, @seed_now),
     (5, 3, 'https://www.hulu.com/', NULL, NULL, @seed_now),
-    (18, 3, 'https://www.hulu.com/', NULL, NULL, @seed_now),
     (25, 3, 'https://www.hulu.com/', NULL, NULL, @seed_now);
 
 INSERT IGNORE INTO operation_log
@@ -212,4 +203,3 @@ VALUES
     (2, 1, 'ANIME_CREATED', 'ANIME', 8, '录入《葬送的芙莉莲》', '127.0.0.1', '2026-11-16 15:02:00'),
     (3, 1, 'ROLE_ASSIGNED', 'SYS_USER', 2, '确认普通用户角色', '127.0.0.1', '2026-11-16 15:03:00'),
     (4, 2, 'REVIEW_CREATED', 'ANIME_REVIEW', NULL, '普通用户发表评论（测试种子日志）', '127.0.0.1', '2026-11-15 20:31:00');
-
